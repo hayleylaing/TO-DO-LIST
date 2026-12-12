@@ -1,0 +1,481 @@
+{
+ "start": "2026-12-14",
+ "tasks": [
+  {
+   "id": "2026w51-mon01",
+   "title": "STEPS",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 1
+  },
+  {
+   "id": "2026w51-mon02",
+   "title": "7AM T.",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 2
+  },
+  {
+   "id": "2026w51-mon03",
+   "title": "TRAIN",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 3
+  },
+  {
+   "id": "2026w51-mon04",
+   "title": "9AM N.",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 4
+  },
+  {
+   "id": "2026w51-mon05",
+   "title": "10AM M.",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 5
+  },
+  {
+   "id": "2026w51-mon06",
+   "title": "CARDIO",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 6
+  },
+  {
+   "id": "2026w51-mon07",
+   "title": "WASHING",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 7
+  },
+  {
+   "id": "2026w51-mon08",
+   "title": "EAT",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 8
+  },
+  {
+   "id": "2026w51-mon09",
+   "title": "GET FOOD READY",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 9
+  },
+  {
+   "id": "2026w51-mon10",
+   "title": "1:30PM S.",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 10
+  },
+  {
+   "id": "2026w51-mon11",
+   "title": "2:15PM K.",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 11
+  },
+  {
+   "id": "2026w51-mon12",
+   "title": "4PM A.",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 12
+  },
+  {
+   "id": "2026w51-mon13",
+   "title": "LEADS",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 13
+  },
+  {
+   "id": "2026w51-mon14",
+   "title": "PROGRAMS",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 14
+  },
+  {
+   "id": "2026w51-mon15",
+   "title": "MEAL PLANS",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 15
+  },
+  {
+   "id": "2026w51-mon16",
+   "title": "BUY WEDDING CARD + GIFT",
+   "note": "For Fri 6:30pm",
+   "date": "2026-12-14",
+   "order": 16
+  },
+  {
+   "id": "2026w51-tue01",
+   "title": "STEPS",
+   "note": "",
+   "date": "2026-12-15",
+   "order": 1
+  },
+  {
+   "id": "2026w51-tue02",
+   "title": "7AM M.",
+   "note": "",
+   "date": "2026-12-15",
+   "order": 2
+  },
+  {
+   "id": "2026w51-tue03",
+   "title": "8AM T.",
+   "note": "",
+   "date": "2026-12-15",
+   "order": 3
+  },
+  {
+   "id": "2026w51-tue04",
+   "title": "9AM J.",
+   "note": "",
+   "date": "2026-12-15",
+   "order": 4
+  },
+  {
+   "id": "2026w51-tue05",
+   "title": "10AM A.",
+   "note": "",
+   "date": "2026-12-15",
+   "order": 5
+  },
+  {
+   "id": "2026w51-tue06",
+   "title": "11AM V.",
+   "note": "",
+   "date": "2026-12-15",
+   "order": 6
+  },
+  {
+   "id": "2026w51-tue07",
+   "title": "12PM I.",
+   "note": "",
+   "date": "2026-12-15",
+   "order": 7
+  },
+  {
+   "id": "2026w51-tue08",
+   "title": "1PM M.",
+   "note": "",
+   "date": "2026-12-15",
+   "order": 8
+  },
+  {
+   "id": "2026w51-tue09",
+   "title": "TRAIN",
+   "note": "",
+   "date": "2026-12-15",
+   "order": 9
+  },
+  {
+   "id": "2026w51-tue10",
+   "title": "CARDIO",
+   "note": "",
+   "date": "2026-12-15",
+   "order": 10
+  },
+  {
+   "id": "2026w51-tue11",
+   "title": "GET FOOD READY FOR TOMORROW",
+   "note": "",
+   "date": "2026-12-15",
+   "order": 11
+  },
+  {
+   "id": "2026w51-wed01",
+   "title": "Photograph ditl",
+   "note": "WAKE UP AND HAVE FIRST ENERGY DRINK\nWALKING PAD & ANSWER ANY MESSAGES\nCLIENT NO.1\nTRAIN\nCLIENT 2\nCLIENT 3\nCLIENT 4\nCLIENT 5 ...",
+   "date": "2026-12-16",
+   "order": 1
+  },
+  {
+   "id": "2026w51-wed02",
+   "title": "STEPS",
+   "note": "",
+   "date": "2026-12-16",
+   "order": 2
+  },
+  {
+   "id": "2026w51-wed03",
+   "title": "6AM A.",
+   "note": "",
+   "date": "2026-12-16",
+   "order": 3
+  },
+  {
+   "id": "2026w51-wed04",
+   "title": "7AM TRAIN",
+   "note": "",
+   "date": "2026-12-16",
+   "order": 4
+  },
+  {
+   "id": "2026w51-wed05",
+   "title": "8AM R.",
+   "note": "",
+   "date": "2026-12-16",
+   "order": 5
+  },
+  {
+   "id": "2026w51-wed06",
+   "title": "9AM J.",
+   "note": "",
+   "date": "2026-12-16",
+   "order": 6
+  },
+  {
+   "id": "2026w51-wed07",
+   "title": "9:45AM L.",
+   "note": "",
+   "date": "2026-12-16",
+   "order": 7
+  },
+  {
+   "id": "2026w51-wed08",
+   "title": "11:15AM K.",
+   "note": "",
+   "date": "2026-12-16",
+   "order": 8
+  },
+  {
+   "id": "2026w51-wed09",
+   "title": "CARDIO",
+   "note": "",
+   "date": "2026-12-16",
+   "order": 9
+  },
+  {
+   "id": "2026w51-wed10",
+   "title": "SHOPS",
+   "note": "",
+   "date": "2026-12-16",
+   "order": 10
+  },
+  {
+   "id": "2026w51-wed11",
+   "title": "2:45PM R.",
+   "note": "",
+   "date": "2026-12-16",
+   "order": 11
+  },
+  {
+   "id": "2026w51-wed12",
+   "title": "DROP CAR OFF @ IILUMO",
+   "note": "",
+   "date": "2026-12-16",
+   "order": 12
+  },
+  {
+   "id": "2026w51-thu01",
+   "title": "WASHING",
+   "note": "",
+   "date": "2026-12-17",
+   "order": 1
+  },
+  {
+   "id": "2026w51-thu02",
+   "title": "VACUUM",
+   "note": "ROOM & CAR",
+   "date": "2026-12-17",
+   "order": 2
+  },
+  {
+   "id": "2026w51-thu03",
+   "title": "CLOTHES AWAY",
+   "note": "",
+   "date": "2026-12-17",
+   "order": 3
+  },
+  {
+   "id": "2026w51-thu04",
+   "title": "STEPS",
+   "note": "",
+   "date": "2026-12-17",
+   "order": 4
+  },
+  {
+   "id": "2026w51-thu05",
+   "title": "CAR @ IILUMO",
+   "note": "",
+   "date": "2026-12-17",
+   "order": 5
+  },
+  {
+   "id": "2026w51-thu06",
+   "title": "SHOPS WITH MUM",
+   "note": "",
+   "date": "2026-12-17",
+   "order": 6
+  },
+  {
+   "id": "2026w51-thu07",
+   "title": "TOES PAINTED",
+   "note": "",
+   "date": "2026-12-17",
+   "order": 7
+  },
+  {
+   "id": "2026w51-thu08",
+   "title": "TAN?",
+   "note": "",
+   "date": "2026-12-17",
+   "order": 8
+  },
+  {
+   "id": "2026w51-thu09",
+   "title": "PICK UP CAR FROM IILUMO",
+   "note": "",
+   "date": "2026-12-17",
+   "order": 9
+  },
+  {
+   "id": "2026w51-fri01",
+   "title": "CHECK INS",
+   "note": "",
+   "date": "2026-12-18",
+   "order": 1
+  },
+  {
+   "id": "2026w51-fri02",
+   "title": "STEPS",
+   "note": "",
+   "date": "2026-12-18",
+   "order": 2
+  },
+  {
+   "id": "2026w51-fri03",
+   "title": "TRAIN",
+   "note": "",
+   "date": "2026-12-18",
+   "order": 3
+  },
+  {
+   "id": "2026w51-fri04",
+   "title": "8AM T.",
+   "note": "",
+   "date": "2026-12-18",
+   "order": 4
+  },
+  {
+   "id": "2026w51-fri05",
+   "title": "9AM B.",
+   "note": "",
+   "date": "2026-12-18",
+   "order": 5
+  },
+  {
+   "id": "2026w51-fri06",
+   "title": "10AM D.",
+   "note": "",
+   "date": "2026-12-18",
+   "order": 6
+  },
+  {
+   "id": "2026w51-fri07",
+   "title": "STEPS + CHECK INS",
+   "note": "",
+   "date": "2026-12-18",
+   "order": 7
+  },
+  {
+   "id": "2026w51-fri08",
+   "title": "CHECK T. MONTH PAYMENT",
+   "note": "Month up front, during check ins",
+   "date": "2026-12-18",
+   "order": 8
+  },
+  {
+   "id": "2026w51-fri09",
+   "title": "12:30PM BLOW WAVE",
+   "note": "",
+   "date": "2026-12-18",
+   "order": 9
+  },
+  {
+   "id": "2026w51-fri10",
+   "title": "DROP CAR OFF @ HAX",
+   "note": "",
+   "date": "2026-12-18",
+   "order": 10
+  },
+  {
+   "id": "2026w51-fri11",
+   "title": "6:30PM WEDDING",
+   "note": "",
+   "date": "2026-12-18",
+   "order": 11
+  },
+  {
+   "id": "2026w51-sat01",
+   "title": "STEPS",
+   "note": "",
+   "date": "2026-12-19",
+   "order": 1
+  },
+  {
+   "id": "2026w51-sat02",
+   "title": "8AM N.",
+   "note": "",
+   "date": "2026-12-19",
+   "order": 2
+  },
+  {
+   "id": "2026w51-sat03",
+   "title": "9AM R.",
+   "note": "",
+   "date": "2026-12-19",
+   "order": 3
+  },
+  {
+   "id": "2026w51-sat04",
+   "title": "10AM E.",
+   "note": "",
+   "date": "2026-12-19",
+   "order": 4
+  },
+  {
+   "id": "2026w51-sun01",
+   "title": "UPDATE A.",
+   "note": "",
+   "date": "2026-12-20",
+   "order": 1
+  },
+  {
+   "id": "2026w51-sun02",
+   "title": "WRITE SCHEDULE FOR THE WEEK",
+   "note": "",
+   "date": "2026-12-20",
+   "order": 2
+  },
+  {
+   "id": "2026w51-sun03",
+   "title": "COOK MINCE",
+   "note": "",
+   "date": "2026-12-20",
+   "order": 3
+  },
+  {
+   "id": "2026w51-sun04",
+   "title": "COOK POTATO",
+   "note": "250x7=1,750",
+   "date": "2026-12-20",
+   "order": 4
+  },
+  {
+   "id": "2026w51-sun05",
+   "title": "COOK BROCCOLINI",
+   "note": "",
+   "date": "2026-12-20",
+   "order": 5
+  }
+ ]
+}
