@@ -158,7 +158,7 @@ $('fDel').addEventListener('click',()=>{if(editId){delete st.tasks[editId];persi
 $('f').addEventListener('submit',e=>{e.preventDefault();const title=$('fT').value.trim().toUpperCase();if(!title)return;
   const date=$('fD').value,old=editId?st.tasks[editId]:null;
   const last=Math.max(0,...all().filter(x=>x.date===date).map(x=>x.order||0));
-  const t={...(old||{id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),done:false}),title,note:$('fN').value.trim(),date};
+  const t={...(old||{id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),done:false}),title,note:$('fN').value.trim(),date,edited:true};
   if(!old||old.date!==date)t.order=last+1;save(t);$('dlg').close()});
 let drag=null;
 $('list').addEventListener('pointerdown',e=>{const h=e.target.closest('.drag');if(!h)return;e.preventDefault();const li=h.closest('.t');drag={li};li.classList.add('dragging');h.setPointerCapture(e.pointerId)});
@@ -170,7 +170,7 @@ $('list').addEventListener('pointerup',endDrag);$('list').addEventListener('poin
 async function pull(){
   try{const r=await fetch('week.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const w=await r.json();
     const seen=new Set(st.seen);let added=0;
-    for(const t of (w.tasks||[])){if(seen.has(t.id))continue;seen.add(t.id);st.tasks[t.id]={id:String(t.id),title:String(t.title||''),note:String(t.note||''),date:String(t.date||''),order:Number(t.order)||0,done:false};added++}
+    for(const t of (w.tasks||[])){if(seen.has(t.id)){const o=st.tasks[t.id];if(o&&!o.edited){o.title=String(t.title||'');o.note=String(t.note||'')}continue}seen.add(t.id);st.tasks[t.id]={id:String(t.id),title:String(t.title||''),note:String(t.note||''),date:String(t.date||''),order:Number(t.order)||0,done:false};added++}
     st.seen=[...seen];if(w.start&&w.start>=st.start)st.start=w.start;persist();render();$('st').textContent='';
   }catch(e){$('st').textContent=Object.keys(st.tasks).length?'':'Connect to the internet to load your week'}
 }

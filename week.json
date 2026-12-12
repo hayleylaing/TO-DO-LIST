@@ -10,7 +10,7 @@
   },
   {
    "id": "2026w51-mon02",
-   "title": "7AM T.",
+   "title": "7AM TARRYN",
    "note": "",
    "date": "2026-12-14",
    "order": 2
@@ -24,14 +24,14 @@
   },
   {
    "id": "2026w51-mon04",
-   "title": "9AM N.",
+   "title": "9AM NICOLE",
    "note": "",
    "date": "2026-12-14",
    "order": 4
   },
   {
    "id": "2026w51-mon05",
-   "title": "10AM M.",
+   "title": "10AM MARIE",
    "note": "",
    "date": "2026-12-14",
    "order": 5
@@ -66,21 +66,21 @@
   },
   {
    "id": "2026w51-mon10",
-   "title": "1:30PM S.",
+   "title": "1:30PM SAMANTHA",
    "note": "",
    "date": "2026-12-14",
    "order": 10
   },
   {
    "id": "2026w51-mon11",
-   "title": "2:15PM K.",
+   "title": "2:15PM KATHY",
    "note": "",
    "date": "2026-12-14",
    "order": 11
   },
   {
    "id": "2026w51-mon12",
-   "title": "4PM A.",
+   "title": "4PM ALANA",
    "note": "",
    "date": "2026-12-14",
    "order": 12
@@ -109,7 +109,7 @@
   {
    "id": "2026w51-mon16",
    "title": "BUY WEDDING CARD + GIFT",
-   "note": "For Fri 6:30pm",
+   "note": "Aleesya & Ibby, Fri 6:30pm",
    "date": "2026-12-14",
    "order": 16
   },
@@ -122,49 +122,49 @@
   },
   {
    "id": "2026w51-tue02",
-   "title": "7AM M.",
+   "title": "7AM MONIKA",
    "note": "",
    "date": "2026-12-15",
    "order": 2
   },
   {
    "id": "2026w51-tue03",
-   "title": "8AM T.",
+   "title": "8AM TARRYN",
    "note": "",
    "date": "2026-12-15",
    "order": 3
   },
   {
    "id": "2026w51-tue04",
-   "title": "9AM J.",
+   "title": "9AM JACQUI",
    "note": "",
    "date": "2026-12-15",
    "order": 4
   },
   {
    "id": "2026w51-tue05",
-   "title": "10AM A.",
+   "title": "10AM ANGE",
    "note": "",
    "date": "2026-12-15",
    "order": 5
   },
   {
    "id": "2026w51-tue06",
-   "title": "11AM V.",
+   "title": "11AM VEE",
    "note": "",
    "date": "2026-12-15",
    "order": 6
   },
   {
    "id": "2026w51-tue07",
-   "title": "12PM I.",
+   "title": "12PM ISABELLE",
    "note": "",
    "date": "2026-12-15",
    "order": 7
   },
   {
    "id": "2026w51-tue08",
-   "title": "1PM M.",
+   "title": "1PM MEL",
    "note": "",
    "date": "2026-12-15",
    "order": 8
@@ -206,7 +206,7 @@
   },
   {
    "id": "2026w51-wed03",
-   "title": "6AM A.",
+   "title": "6AM ALESSIA",
    "note": "",
    "date": "2026-12-16",
    "order": 3
@@ -220,28 +220,28 @@
   },
   {
    "id": "2026w51-wed05",
-   "title": "8AM R.",
+   "title": "8AM ROBERT",
    "note": "",
    "date": "2026-12-16",
    "order": 5
   },
   {
    "id": "2026w51-wed06",
-   "title": "9AM J.",
+   "title": "9AM JACQUELINE",
    "note": "",
    "date": "2026-12-16",
    "order": 6
   },
   {
    "id": "2026w51-wed07",
-   "title": "9:45AM L.",
+   "title": "9:45AM LIV",
    "note": "",
    "date": "2026-12-16",
    "order": 7
   },
   {
    "id": "2026w51-wed08",
-   "title": "11:15AM K.",
+   "title": "11:15AM KATHY",
    "note": "",
    "date": "2026-12-16",
    "order": 8
@@ -262,7 +262,7 @@
   },
   {
    "id": "2026w51-wed11",
-   "title": "2:45PM R.",
+   "title": "2:45PM ROSIE",
    "note": "",
    "date": "2026-12-16",
    "order": 11
@@ -360,21 +360,21 @@
   },
   {
    "id": "2026w51-fri04",
-   "title": "8AM T.",
+   "title": "8AM TARRYN",
    "note": "",
    "date": "2026-12-18",
    "order": 4
   },
   {
    "id": "2026w51-fri05",
-   "title": "9AM B.",
+   "title": "9AM BECKY",
    "note": "",
    "date": "2026-12-18",
    "order": 5
   },
   {
    "id": "2026w51-fri06",
-   "title": "10AM D.",
+   "title": "10AM DONNA",
    "note": "",
    "date": "2026-12-18",
    "order": 6
@@ -388,7 +388,7 @@
   },
   {
    "id": "2026w51-fri08",
-   "title": "CHECK T. MONTH PAYMENT",
+   "title": "CHECK TARRYN MONTH PAYMENT",
    "note": "Month up front, during check ins",
    "date": "2026-12-18",
    "order": 8
@@ -409,7 +409,7 @@
   },
   {
    "id": "2026w51-fri11",
-   "title": "6:30PM WEDDING",
+   "title": "6:30PM ALEESYA & IBBY WEDDING",
    "note": "",
    "date": "2026-12-18",
    "order": 11
@@ -423,28 +423,28 @@
   },
   {
    "id": "2026w51-sat02",
-   "title": "8AM N.",
+   "title": "8AM NIRUBA",
    "note": "",
    "date": "2026-12-19",
    "order": 2
   },
   {
    "id": "2026w51-sat03",
-   "title": "9AM R.",
+   "title": "9AM ROBERT",
    "note": "",
    "date": "2026-12-19",
    "order": 3
   },
   {
    "id": "2026w51-sat04",
-   "title": "10AM E.",
+   "title": "10AM EMILY",
    "note": "",
    "date": "2026-12-19",
    "order": 4
   },
   {
    "id": "2026w51-sun01",
-   "title": "UPDATE A.",
+   "title": "UPDATE ADAM",
    "note": "",
    "date": "2026-12-20",
    "order": 1
