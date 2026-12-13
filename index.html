@@ -164,13 +164,21 @@ let drag=null;
 $('list').addEventListener('pointerdown',e=>{const h=e.target.closest('.drag');if(!h)return;e.preventDefault();const li=h.closest('.t');drag={li};li.classList.add('dragging');h.setPointerCapture(e.pointerId)});
 $('list').addEventListener('pointermove',e=>{if(!drag)return;for(const o of $('list').querySelectorAll('.t:not(.done)')){if(o===drag.li)continue;const r=o.getBoundingClientRect();
   if(e.clientY>r.top&&e.clientY<r.bottom){if(e.clientY<r.top+r.height/2)o.before(drag.li);else o.after(drag.li);break}}});
-const endDrag=()=>{if(!drag)return;drag.li.classList.remove('dragging');drag=null;
-  [...$('list').querySelectorAll('.t:not(.done)')].forEach((l,i)=>{const t=st.tasks[l.dataset.id];if(t)t.order=i+1});persist();render()};
+const endDrag=()=>{if(!drag)return;const li=drag.li;li.classList.remove('dragging');drag=null;
+  const lis=[...$('list').querySelectorAll('.t:not(.done)')],k=lis.indexOf(li),t=st.tasks[li.dataset.id];
+  const ord=x=>x?(st.tasks[x.dataset.id]||{}).order:undefined,a=ord(lis[k-1]),b=ord(lis[k+1]);
+  if(t){t.order=a!=null&&b!=null?(a+b)/2:a!=null?a+1:b!=null?b-1:0;t.moved=true}persist();render()};
 $('list').addEventListener('pointerup',endDrag);$('list').addEventListener('pointercancel',endDrag);
 async function pull(){
   try{const r=await fetch('week.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const w=await r.json();
-    const seen=new Set(st.seen);let added=0;
-    for(const t of (w.tasks||[])){if(seen.has(t.id)){const o=st.tasks[t.id];if(o&&!o.edited){o.title=String(t.title||'');o.note=String(t.note||'')}continue}seen.add(t.id);st.tasks[t.id]={id:String(t.id),title:String(t.title||''),note:String(t.note||''),date:String(t.date||''),order:Number(t.order)||0,done:false};added++}
+    const seen=new Set(st.seen),ids=new Set();
+    for(const t of (w.tasks||[])){const id=String(t.id);ids.add(id);const o=st.tasks[id];
+      if(!seen.has(id)){seen.add(id);st.tasks[id]={id,title:String(t.title||''),note:String(t.note||''),date:String(t.date||''),order:Number(t.order)||0,src:t.src==='cal'?'cal':'',done:false};continue}
+      if(!o||o.edited)continue;
+      o.title=String(t.title||'');o.note=String(t.note||'');o.src=t.src==='cal'?'cal':(o.src||'');
+      if(!o.moved){o.order=Number(t.order)||0;if(o.src==='cal')o.date=String(t.date||o.date)}}
+    for(const id of (w.retire||[])){const o=st.tasks[id];seen.add(String(id));if(o&&!o.done&&!o.edited)delete st.tasks[id]}
+    if(w.start){const end=addDays(w.start,6);for(const o of all())if(o.src==='cal'&&o.date>=w.start&&o.date<=end&&!ids.has(o.id)&&!o.done&&!o.edited)delete st.tasks[o.id]}
     st.seen=[...seen];if(w.start&&w.start>=st.start)st.start=w.start;persist();render();$('st').textContent='';
   }catch(e){$('st').textContent=Object.keys(st.tasks).length?'':'Connect to the internet to load your week'}
 }

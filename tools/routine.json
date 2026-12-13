@@ -1,0 +1,10 @@
+{
+ "_note": "Weekly repeats per weekday. 'at' (HH:MM) only sets where the task sits among calendar sessions.",
+ "mon": [["STEPS","","05:00"],["TRAIN","","08:30"],["CARDIO","","11:00"],["WASHING","","11:05"],["EAT","","11:10"],["GET FOOD READY","","11:15"],["LEADS","","17:00"],["PROGRAMS","","17:05"],["MEAL PLANS","","17:10"]],
+ "tue": [["STEPS","","05:00"],["TRAIN","","14:00"],["CARDIO","","14:05"],["GET FOOD READY FOR TOMORROW","","14:10"]],
+ "wed": [["STEPS","","05:00"],["TRAIN","","07:00"],["CARDIO","","12:00"],["SHOPS","","12:05"]],
+ "thu": [["WASHING","","05:00"],["VACUUM","ROOM & CAR","05:01"],["CLOTHES AWAY","","05:02"],["STEPS","","05:03"]],
+ "fri": [["CHECK INS","","05:00"],["STEPS","","05:01"],["TRAIN","","05:02"],["STEPS + CHECK INS","","11:00"]],
+ "sat": [["STEPS","","05:00"]],
+ "sun": [["UPDATE ADAM","","05:00"],["WRITE SCHEDULE FOR THE WEEK","","05:01"],["COOK MINCE","","05:02"],["COOK POTATO","250x7=1,750","05:03"],["COOK BROCCOLINI","","05:04"]]
+}

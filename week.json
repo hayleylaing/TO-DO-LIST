@@ -6,476 +6,534 @@
    "title": "STEPS",
    "note": "",
    "date": "2026-12-14",
-   "order": 1
+   "order": 300
   },
   {
-   "id": "2026w51-mon02",
+   "id": "cal-4m0obl3cff2868sv2ubkivlp30_20261213T200000Z",
    "title": "7AM TARRYN",
    "note": "",
    "date": "2026-12-14",
-   "order": 2
+   "order": 420,
+   "src": "cal"
   },
   {
    "id": "2026w51-mon03",
    "title": "TRAIN",
    "note": "",
    "date": "2026-12-14",
-   "order": 3
+   "order": 510
   },
   {
-   "id": "2026w51-mon04",
+   "id": "cal-kuv27mtpcui5afe9jtmhcf7pae_20261213T220000Z",
    "title": "9AM NICOLE",
    "note": "",
    "date": "2026-12-14",
-   "order": 4
+   "order": 540,
+   "src": "cal"
   },
   {
-   "id": "2026w51-mon05",
+   "id": "cal-eemn0ch2mhi9dl3a7kt06jrk92_20261213T230000Z",
    "title": "10AM MARIE",
    "note": "",
    "date": "2026-12-14",
-   "order": 5
+   "order": 600,
+   "src": "cal"
   },
   {
    "id": "2026w51-mon06",
    "title": "CARDIO",
    "note": "",
    "date": "2026-12-14",
-   "order": 6
+   "order": 660
   },
   {
    "id": "2026w51-mon07",
    "title": "WASHING",
    "note": "",
    "date": "2026-12-14",
-   "order": 7
+   "order": 665
   },
   {
    "id": "2026w51-mon08",
    "title": "EAT",
    "note": "",
    "date": "2026-12-14",
-   "order": 8
+   "order": 670
   },
   {
    "id": "2026w51-mon09",
    "title": "GET FOOD READY",
    "note": "",
    "date": "2026-12-14",
-   "order": 9
+   "order": 675
   },
   {
-   "id": "2026w51-mon10",
-   "title": "1:30PM SAMANTHA",
+   "id": "cal-jiot6b21k341ku7e2g7mg30ges_20261214T040000Z",
+   "title": "1PM SAMANTHA",
    "note": "",
    "date": "2026-12-14",
-   "order": 10
+   "order": 780,
+   "src": "cal"
   },
   {
-   "id": "2026w51-mon11",
+   "id": "cal-etp57rimgo8jjvl2qgu6bkstog_20261214T031500Z",
    "title": "2:15PM KATHY",
    "note": "",
    "date": "2026-12-14",
-   "order": 11
+   "order": 855,
+   "src": "cal"
   },
   {
-   "id": "2026w51-mon12",
+   "id": "cal-gm9duk4rnla6edj7jmd2qiml08_20261216T070000Z",
    "title": "4PM ALANA",
    "note": "",
    "date": "2026-12-14",
-   "order": 12
+   "order": 960,
+   "src": "cal"
   },
   {
    "id": "2026w51-mon13",
    "title": "LEADS",
    "note": "",
    "date": "2026-12-14",
-   "order": 13
+   "order": 1020
   },
   {
    "id": "2026w51-mon14",
    "title": "PROGRAMS",
    "note": "",
    "date": "2026-12-14",
-   "order": 14
+   "order": 1025
   },
   {
    "id": "2026w51-mon15",
    "title": "MEAL PLANS",
    "note": "",
    "date": "2026-12-14",
-   "order": 15
+   "order": 1030
   },
   {
    "id": "2026w51-mon16",
    "title": "BUY WEDDING CARD + GIFT",
    "note": "Aleesya & Ibby, Fri 6:30pm",
    "date": "2026-12-14",
-   "order": 16
+   "order": 1035
   },
   {
    "id": "2026w51-tue01",
    "title": "STEPS",
    "note": "",
    "date": "2026-12-15",
-   "order": 1
+   "order": 300
   },
   {
-   "id": "2026w51-tue02",
+   "id": "cal-c88r1qkagncaoknbuccu6gpb46_20261214T200000Z",
    "title": "7AM MONIKA",
    "note": "",
    "date": "2026-12-15",
-   "order": 2
+   "order": 420,
+   "src": "cal"
   },
   {
-   "id": "2026w51-tue03",
+   "id": "cal-e8u1060rfi426q41jhc9rhuj2v_20261214T210000Z",
    "title": "8AM TARRYN",
    "note": "",
    "date": "2026-12-15",
-   "order": 3
+   "order": 480,
+   "src": "cal"
   },
   {
-   "id": "2026w51-tue04",
+   "id": "cal-f8p4mieifonchnbskep56roqhc_20261214T220000Z",
    "title": "9AM JACQUI",
    "note": "",
    "date": "2026-12-15",
-   "order": 4
+   "order": 540,
+   "src": "cal"
   },
   {
-   "id": "2026w51-tue05",
+   "id": "cal-ld9vcsu9fc7u5ktedvvt7rv7gq_20261216T060000Z",
    "title": "10AM ANGE",
    "note": "",
    "date": "2026-12-15",
-   "order": 5
+   "order": 600,
+   "src": "cal"
   },
   {
-   "id": "2026w51-tue06",
+   "id": "cal-0a6b246a394fo3ufilbq6qcfdc_20261215T000000Z",
    "title": "11AM VEE",
    "note": "",
    "date": "2026-12-15",
-   "order": 6
+   "order": 660,
+   "src": "cal"
   },
   {
-   "id": "2026w51-tue07",
+   "id": "cal-icivmic4r18l5a28beicfd3c2u_20261215T010000Z",
    "title": "12PM ISABELLE",
    "note": "",
    "date": "2026-12-15",
-   "order": 7
+   "order": 720,
+   "src": "cal"
   },
   {
-   "id": "2026w51-tue08",
+   "id": "cal-uge7ov96pna970s8i6pv2mj5ds_20261215T020000Z",
    "title": "1PM MEL",
    "note": "",
    "date": "2026-12-15",
-   "order": 8
+   "order": 780,
+   "src": "cal"
   },
   {
    "id": "2026w51-tue09",
    "title": "TRAIN",
    "note": "",
    "date": "2026-12-15",
-   "order": 9
+   "order": 840
   },
   {
    "id": "2026w51-tue10",
    "title": "CARDIO",
    "note": "",
    "date": "2026-12-15",
-   "order": 10
+   "order": 845
   },
   {
    "id": "2026w51-tue11",
    "title": "GET FOOD READY FOR TOMORROW",
    "note": "",
    "date": "2026-12-15",
-   "order": 11
+   "order": 850
   },
   {
    "id": "2026w51-wed01",
    "title": "Photograph ditl",
    "note": "WAKE UP AND HAVE FIRST ENERGY DRINK\nWALKING PAD & ANSWER ANY MESSAGES\nCLIENT NO.1\nTRAIN\nCLIENT 2\nCLIENT 3\nCLIENT 4\nCLIENT 5 ...",
    "date": "2026-12-16",
-   "order": 1
+   "order": 299
   },
   {
    "id": "2026w51-wed02",
    "title": "STEPS",
    "note": "",
    "date": "2026-12-16",
-   "order": 2
+   "order": 300
   },
   {
-   "id": "2026w51-wed03",
+   "id": "cal-q5cmd9pge8fmi4skdd1c1t5rqr_20261215T190000Z",
    "title": "6AM ALESSIA",
    "note": "",
    "date": "2026-12-16",
-   "order": 3
+   "order": 360,
+   "src": "cal"
   },
   {
    "id": "2026w51-wed04",
-   "title": "7AM TRAIN",
+   "title": "TRAIN",
    "note": "",
    "date": "2026-12-16",
-   "order": 4
+   "order": 420
   },
   {
-   "id": "2026w51-wed05",
+   "id": "cal-5sn2ki2cn2kvrvsm9dfmo9sjvr_20261215T210000Z",
    "title": "8AM ROBERT",
    "note": "",
    "date": "2026-12-16",
-   "order": 5
+   "order": 480,
+   "src": "cal"
   },
   {
-   "id": "2026w51-wed06",
+   "id": "cal-ci78k8nkgs1evic3f9lu0g7av4_20261215T220000Z",
    "title": "9AM JACQUELINE",
    "note": "",
    "date": "2026-12-16",
-   "order": 6
+   "order": 540,
+   "src": "cal"
   },
   {
-   "id": "2026w51-wed07",
+   "id": "cal-8nmghdpb9qapogdd8angvuuth0_20261216T050000Z",
    "title": "9:45AM LIV",
    "note": "",
    "date": "2026-12-16",
-   "order": 7
+   "order": 585,
+   "src": "cal"
   },
   {
-   "id": "2026w51-wed08",
+   "id": "cal-ror3qb139pk4luukgrs2p9dhds_20261216T001500Z",
    "title": "11:15AM KATHY",
    "note": "",
    "date": "2026-12-16",
-   "order": 8
+   "order": 675,
+   "src": "cal"
   },
   {
    "id": "2026w51-wed09",
    "title": "CARDIO",
    "note": "",
    "date": "2026-12-16",
-   "order": 9
+   "order": 720
   },
   {
    "id": "2026w51-wed10",
    "title": "SHOPS",
    "note": "",
    "date": "2026-12-16",
-   "order": 10
+   "order": 725
   },
   {
-   "id": "2026w51-wed11",
+   "id": "cal-u7043kk3ok6koc50kosnl2fapv_20261218T000000Z",
    "title": "2:45PM ROSIE",
    "note": "",
    "date": "2026-12-16",
-   "order": 11
+   "order": 885,
+   "src": "cal"
   },
   {
    "id": "2026w51-wed12",
    "title": "DROP CAR OFF @ IILUMO",
    "note": "",
    "date": "2026-12-16",
-   "order": 12
+   "order": 930
   },
   {
    "id": "2026w51-thu01",
    "title": "WASHING",
    "note": "",
    "date": "2026-12-17",
-   "order": 1
+   "order": 300
   },
   {
    "id": "2026w51-thu02",
    "title": "VACUUM",
    "note": "ROOM & CAR",
    "date": "2026-12-17",
-   "order": 2
+   "order": 301
   },
   {
    "id": "2026w51-thu03",
    "title": "CLOTHES AWAY",
    "note": "",
    "date": "2026-12-17",
-   "order": 3
+   "order": 302
   },
   {
    "id": "2026w51-thu04",
    "title": "STEPS",
    "note": "",
    "date": "2026-12-17",
-   "order": 4
+   "order": 303
   },
   {
    "id": "2026w51-thu05",
    "title": "CAR @ IILUMO",
    "note": "",
    "date": "2026-12-17",
-   "order": 5
+   "order": 304
   },
   {
    "id": "2026w51-thu06",
    "title": "SHOPS WITH MUM",
    "note": "",
    "date": "2026-12-17",
-   "order": 6
+   "order": 305
   },
   {
    "id": "2026w51-thu07",
    "title": "TOES PAINTED",
    "note": "",
    "date": "2026-12-17",
-   "order": 7
+   "order": 306
   },
   {
    "id": "2026w51-thu08",
    "title": "TAN?",
    "note": "",
    "date": "2026-12-17",
-   "order": 8
+   "order": 307
   },
   {
    "id": "2026w51-thu09",
    "title": "PICK UP CAR FROM IILUMO",
    "note": "",
    "date": "2026-12-17",
-   "order": 9
+   "order": 308
   },
   {
    "id": "2026w51-fri01",
    "title": "CHECK INS",
    "note": "",
    "date": "2026-12-18",
-   "order": 1
+   "order": 300
   },
   {
    "id": "2026w51-fri02",
    "title": "STEPS",
    "note": "",
    "date": "2026-12-18",
-   "order": 2
+   "order": 301
   },
   {
    "id": "2026w51-fri03",
    "title": "TRAIN",
    "note": "",
    "date": "2026-12-18",
-   "order": 3
+   "order": 302
   },
   {
-   "id": "2026w51-fri04",
+   "id": "cal-fqkhevosupnvtru920e9q3n4uj_20261217T210000Z",
    "title": "8AM TARRYN",
    "note": "",
    "date": "2026-12-18",
-   "order": 4
+   "order": 480,
+   "src": "cal"
   },
   {
-   "id": "2026w51-fri05",
+   "id": "cal-trfb1hndgt4t9ml4ths4b5ngkc_20261218T010000Z",
    "title": "9AM BECKY",
    "note": "",
    "date": "2026-12-18",
-   "order": 5
+   "order": 540,
+   "src": "cal"
   },
   {
-   "id": "2026w51-fri06",
+   "id": "cal-b5hjuv8ab2546n46crf46v5isn_20261217T230000Z",
    "title": "10AM DONNA",
    "note": "",
    "date": "2026-12-18",
-   "order": 6
+   "order": 600,
+   "src": "cal"
   },
   {
    "id": "2026w51-fri07",
    "title": "STEPS + CHECK INS",
    "note": "",
    "date": "2026-12-18",
-   "order": 7
+   "order": 660
   },
   {
    "id": "2026w51-fri08",
    "title": "CHECK TARRYN MONTH PAYMENT",
    "note": "Month up front, during check ins",
    "date": "2026-12-18",
-   "order": 8
+   "order": 661
   },
   {
-   "id": "2026w51-fri09",
+   "id": "cal-mlu5octolagge1bmjmqljp2q2s",
    "title": "12:30PM BLOW WAVE",
    "note": "",
    "date": "2026-12-18",
-   "order": 9
+   "order": 750,
+   "src": "cal"
   },
   {
-   "id": "2026w51-fri10",
-   "title": "DROP CAR OFF @ HAX",
+   "id": "cal-el7rqt8m0s3f1n576fbchiqvo4",
+   "title": "5PM DROP CAR OFF @ HAX",
    "note": "",
    "date": "2026-12-18",
-   "order": 10
+   "order": 1020,
+   "src": "cal"
   },
   {
-   "id": "2026w51-fri11",
+   "id": "cal-gtk1js19aeau88e9j6tt52se04",
    "title": "6:30PM ALEESYA & IBBY WEDDING",
    "note": "",
    "date": "2026-12-18",
-   "order": 11
+   "order": 1110,
+   "src": "cal"
   },
   {
    "id": "2026w51-sat01",
    "title": "STEPS",
    "note": "",
    "date": "2026-12-19",
-   "order": 1
+   "order": 300
   },
   {
-   "id": "2026w51-sat02",
+   "id": "cal-vodv2t7ef90njvr5686u8rn9fs_20261218T210000Z",
    "title": "8AM NIRUBA",
    "note": "",
    "date": "2026-12-19",
-   "order": 2
+   "order": 480,
+   "src": "cal"
   },
   {
-   "id": "2026w51-sat03",
+   "id": "cal-u34b44srcqn8bjkn3jl0qk5v8k_20261218T220000Z",
    "title": "9AM ROBERT",
    "note": "",
    "date": "2026-12-19",
-   "order": 3
+   "order": 540,
+   "src": "cal"
   },
   {
-   "id": "2026w51-sat04",
+   "id": "cal-fvmfli0l9vii2ng3rrbnpndkbs_20261218T230000Z",
    "title": "10AM EMILY",
    "note": "",
    "date": "2026-12-19",
-   "order": 4
+   "order": 600,
+   "src": "cal"
   },
   {
    "id": "2026w51-sun01",
    "title": "UPDATE ADAM",
    "note": "",
    "date": "2026-12-20",
-   "order": 1
+   "order": 300
   },
   {
    "id": "2026w51-sun02",
    "title": "WRITE SCHEDULE FOR THE WEEK",
    "note": "",
    "date": "2026-12-20",
-   "order": 2
+   "order": 301
   },
   {
    "id": "2026w51-sun03",
    "title": "COOK MINCE",
    "note": "",
    "date": "2026-12-20",
-   "order": 3
+   "order": 302
   },
   {
    "id": "2026w51-sun04",
    "title": "COOK POTATO",
    "note": "250x7=1,750",
    "date": "2026-12-20",
-   "order": 4
+   "order": 303
   },
   {
    "id": "2026w51-sun05",
    "title": "COOK BROCCOLINI",
    "note": "",
    "date": "2026-12-20",
-   "order": 5
+   "order": 304
   }
+ ],
+ "retire": [
+  "2026w51-mon02",
+  "2026w51-mon04",
+  "2026w51-mon05",
+  "2026w51-mon10",
+  "2026w51-mon11",
+  "2026w51-mon12",
+  "2026w51-tue02",
+  "2026w51-tue03",
+  "2026w51-tue04",
+  "2026w51-tue05",
+  "2026w51-tue06",
+  "2026w51-tue07",
+  "2026w51-tue08",
+  "2026w51-wed03",
+  "2026w51-wed05",
+  "2026w51-wed06",
+  "2026w51-wed07",
+  "2026w51-wed08",
+  "2026w51-wed11",
+  "2026w51-fri04",
+  "2026w51-fri05",
+  "2026w51-fri06",
+  "2026w51-fri09",
+  "2026w51-fri10",
+  "2026w51-fri11",
+  "2026w51-sat02",
+  "2026w51-sat03",
+  "2026w51-sat04"
  ]
 }

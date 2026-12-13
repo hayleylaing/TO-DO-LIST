@@ -1,0 +1,6 @@
+{
+ "strip_suffixes": [" PT SESSION", " PT"],
+ "names": {"ANGELIQUE": "ANGE", "VICHARA": "VEE", "MELANIE": "MEL", "OLIVIA": "LIV"},
+ "titles": {"DROP CARS OFF TO HAXS DETAILING": "DROP CAR OFF @ HAX", "ALEESYA & IBBY WEDDING": "ALEESYA & IBBY WEDDING"},
+ "skip_titles": []
+}
