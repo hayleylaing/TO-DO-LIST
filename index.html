@@ -68,6 +68,7 @@ ul.tasks{list-style:none;margin:0;padding:4px 18px;background:var(--card);border
 .add button::before{content:"+";font-size:24px;font-weight:500;line-height:1}
 .status{color:var(--sub);font-size:13px;text-align:center;padding:8px 0}
 .status:empty{display:none}
+.ver{color:var(--sub);font-size:11px;text-align:center;margin:4px 0;opacity:.6}
 dialog{border:0;border-radius:24px;background:var(--card);color:var(--ink);width:min(92vw,480px);padding:22px}
 dialog::backdrop{background:#16151399}
 dialog h2{margin:0 0 12px;font:600 26px/1.1 Newsreader,Georgia,serif}
@@ -93,6 +94,7 @@ textarea{min-height:64px;resize:vertical}
 <ul class="tasks" id="list"></ul>
 <div class="comp" id="comp"></div>
 <p class="status" id="st"></p>
+<p class="ver">v4</p>
 </main>
 <div class="add"><div><button id="addBtn" type="button">New task</button></div></div>
 <dialog id="dlg">
@@ -179,13 +181,11 @@ async function pull(){
       if(!o.moved){o.order=Number(t.order)||0;if(o.src==='cal')o.date=String(t.date||o.date)}}
     for(const id of (w.retire||[])){const o=st.tasks[id];seen.add(String(id));if(o&&!o.done&&!o.edited)delete st.tasks[id]}
     if(w.start){const end=addDays(w.start,6);for(const o of all())if(o.src==='cal'&&o.date>=w.start&&o.date<=end&&!ids.has(o.id)&&!o.done&&!o.edited)delete st.tasks[o.id]}
-    if((st.v||0)<3&&w.start){const end=addDays(w.start,6),byId={};for(const t of (w.tasks||[]))byId[String(t.id)]=t;
-      const nm=x=>String(x).toUpperCase().replace(/^\d{1,2}(:\d\d)?(AM|PM)\s+/,'').replace(/[^A-Z0-9]/g,'');
-      const calKeys=new Set((w.tasks||[]).filter(t=>t.src==='cal').map(t=>t.date+'|'+nm(t.title)));
-      for(const o of all()){if(o.date<w.start||o.date>end)continue;const t=byId[o.id];
-        if(t){if(!o.edited){o.order=Number(t.order)||0;o.moved=false}}
-        else if(o.src!=='cal'&&!o.done&&!o.edited&&!o.id.startsWith('u')&&calKeys.has(o.date+'|'+nm(o.title)))delete st.tasks[o.id]}
-      st.v=3}
+    if((st.v||0)<4&&w.start){const end=addDays(w.start,6),keep={};
+      for(const o of all()){if(o.date<w.start||o.date>end||o.id.startsWith('u'))keep[o.id]=o}
+      for(const t of (w.tasks||[])){const id=String(t.id),o=st.tasks[id];
+        keep[id]={id,title:String(t.title||''),note:String(t.note||''),date:String(t.date||''),order:Number(t.order)||0,src:t.src==='cal'?'cal':'',done:!!(o&&o.done),doneAt:o&&o.doneAt||null};seen.add(id)}
+      st.tasks=keep;st.v=4}
     st.seen=[...seen];if(w.start&&w.start>=st.start)st.start=w.start;persist();render();$('st').textContent='';
   }catch(e){$('st').textContent=Object.keys(st.tasks).length?'':'Connect to the internet to load your week'}
 }
