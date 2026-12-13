@@ -179,6 +179,13 @@ async function pull(){
       if(!o.moved){o.order=Number(t.order)||0;if(o.src==='cal')o.date=String(t.date||o.date)}}
     for(const id of (w.retire||[])){const o=st.tasks[id];seen.add(String(id));if(o&&!o.done&&!o.edited)delete st.tasks[id]}
     if(w.start){const end=addDays(w.start,6);for(const o of all())if(o.src==='cal'&&o.date>=w.start&&o.date<=end&&!ids.has(o.id)&&!o.done&&!o.edited)delete st.tasks[o.id]}
+    if((st.v||0)<3&&w.start){const end=addDays(w.start,6),byId={};for(const t of (w.tasks||[]))byId[String(t.id)]=t;
+      const nm=x=>String(x).toUpperCase().replace(/^\d{1,2}(:\d\d)?(AM|PM)\s+/,'').replace(/[^A-Z0-9]/g,'');
+      const calKeys=new Set((w.tasks||[]).filter(t=>t.src==='cal').map(t=>t.date+'|'+nm(t.title)));
+      for(const o of all()){if(o.date<w.start||o.date>end)continue;const t=byId[o.id];
+        if(t){if(!o.edited){o.order=Number(t.order)||0;o.moved=false}}
+        else if(o.src!=='cal'&&!o.done&&!o.edited&&!o.id.startsWith('u')&&calKeys.has(o.date+'|'+nm(o.title)))delete st.tasks[o.id]}
+      st.v=3}
     st.seen=[...seen];if(w.start&&w.start>=st.start)st.start=w.start;persist();render();$('st').textContent='';
   }catch(e){$('st').textContent=Object.keys(st.tasks).length?'':'Connect to the internet to load your week'}
 }
