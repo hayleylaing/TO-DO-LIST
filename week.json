@@ -24,14 +24,6 @@
    "order": 510
   },
   {
-   "id": "cal-kuv27mtpcui5afe9jtmhcf7pae_20261213T220000Z",
-   "title": "9AM NICOLE",
-   "note": "",
-   "date": "2026-12-14",
-   "order": 540,
-   "src": "cal"
-  },
-  {
    "id": "cal-eemn0ch2mhi9dl3a7kt06jrk92_20261213T230000Z",
    "title": "10AM MARIE",
    "note": "",
@@ -73,6 +65,14 @@
    "note": "",
    "date": "2026-12-14",
    "order": 780,
+   "src": "cal"
+  },
+  {
+   "id": "cal-kuv27mtpcui5afe9jtmhcf7pae_20261214T023000Z",
+   "title": "1:30PM NICOLE",
+   "note": "",
+   "date": "2026-12-14",
+   "order": 810,
    "src": "cal"
   },
   {
@@ -151,14 +151,6 @@
    "src": "cal"
   },
   {
-   "id": "cal-ld9vcsu9fc7u5ktedvvt7rv7gq_20261216T060000Z",
-   "title": "10AM ANGE",
-   "note": "",
-   "date": "2026-12-15",
-   "order": 600,
-   "src": "cal"
-  },
-  {
    "id": "cal-0a6b246a394fo3ufilbq6qcfdc_20261215T000000Z",
    "title": "11AM VEE",
    "note": "",
@@ -233,6 +225,14 @@
    "order": 420
   },
   {
+   "id": "cal-ld9vcsu9fc7u5ktedvvt7rv7gq_20261216T060000Z",
+   "title": "7AM ANGE",
+   "note": "",
+   "date": "2026-12-16",
+   "order": 420,
+   "src": "cal"
+  },
+  {
    "id": "cal-5sn2ki2cn2kvrvsm9dfmo9sjvr_20261215T210000Z",
    "title": "8AM ROBERT",
    "note": "",
@@ -258,10 +258,10 @@
   },
   {
    "id": "cal-ror3qb139pk4luukgrs2p9dhds_20261216T001500Z",
-   "title": "11:15AM KATHY",
+   "title": "10:30AM KATHY",
    "note": "",
    "date": "2026-12-16",
-   "order": 675,
+   "order": 630,
    "src": "cal"
   },
   {
