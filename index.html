@@ -25,7 +25,7 @@ header{padding:4px 0 2px}
 .grp{margin:0;font-size:13px;font-weight:600;opacity:.85}
 h1{font:600 46px/1.02 Newsreader,Georgia,serif;margin:8px 0 6px;letter-spacing:-.01em}
 .sum{margin:0;font-size:15px;opacity:.9}
-.days{display:flex;gap:8px;overflow-x:auto;padding:16px 0 18px;scrollbar-width:none}
+.days{display:flex;gap:8px;overflow-x:auto;padding:12px 0 18px;scrollbar-width:none}
 .days::-webkit-scrollbar{display:none}
 .day{flex:none;border:0;background:#ffffff26;color:#fff;border-radius:16px;padding:8px 0 6px;width:56px;font:inherit;cursor:pointer;display:grid;justify-items:center;gap:1px}
 .day b{font-size:11px;font-weight:600;opacity:.85}
@@ -78,6 +78,20 @@ textarea{min-height:64px;resize:vertical}
 .btns{display:flex;gap:10px;margin-top:18px}
 .btns button{flex:1;min-height:46px;border:0;border-radius:23px;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer}
 .save{background:var(--red);color:#fff}.cancel{background:var(--field);color:var(--ink)}.del{background:none;color:var(--red);flex:0 0 auto!important;padding:0 8px}
+.wk{display:flex;align-items:center;justify-content:space-between;margin:12px 0 0}
+.wk button{border:0;background:#ffffff26;color:#fff;font:inherit;font-weight:600;cursor:pointer;border-radius:18px;min-height:36px}
+.wk .arr{width:44px;font-size:20px;line-height:1}
+.wk #wkL{background:none;font-size:14px;padding:0 10px}
+.t.editing .body{cursor:auto}
+.eT,.eN{display:block;width:100%;border:0;background:none;padding:0;border-radius:0;color:var(--ink);font-family:inherit}
+.eT{font-size:16px;font-weight:500;letter-spacing:.01em;text-transform:uppercase}
+.eN{font-size:14px;color:var(--sub);margin-top:4px;resize:none;min-height:0;overflow:hidden;line-height:1.4}
+.eT:focus-visible,.eN:focus-visible{outline:0}
+.eT::placeholder,.eN::placeholder{color:var(--ring);text-transform:none}
+.eRow{display:flex;gap:8px;align-items:center;margin-top:10px}
+.eRow select{width:auto;flex:1;font-size:14px;padding:7px 10px;border-radius:10px}
+.eRow button{border:0;background:none;font:inherit;font-size:14px;font-weight:600;cursor:pointer;padding:8px 6px}
+.eDel{color:var(--sub)}.eOk{color:var(--red)}
 @media(prefers-reduced-motion:no-preference){.t{transition:opacity .3s}.t.fading{opacity:.45}}
 </style>
 </head>
@@ -88,82 +102,111 @@ textarea{min-height:64px;resize:vertical}
 <h1 id="h">Monday</h1>
 <p class="sum" id="sum"></p>
 </header>
+<div class="wk"><button class="arr" id="wkP" type="button" aria-label="Previous week">‹</button><button id="wkL" type="button"></button><button class="arr" id="wkN" type="button" aria-label="Next week">›</button></div>
 <nav class="days" id="days" aria-label="Days of the week"></nav>
 </div></div>
 <main>
 <ul class="tasks" id="list"></ul>
 <div class="comp" id="comp"></div>
 <p class="status" id="st"></p>
-<p class="ver">v4</p>
+<p class="ver">v5</p>
 </main>
 <div class="add"><div><button id="addBtn" type="button">New task</button></div></div>
-<dialog id="dlg">
-<form id="f" method="dialog">
-<h2 id="dlgH">New reminder</h2>
-<label for="fT">Task</label><input id="fT" autocomplete="off" required>
-<label for="fN">Notes</label><textarea id="fN"></textarea>
-<label for="fD">Day</label><select id="fD"></select>
-<div class="btns"><button type="button" class="del" id="fDel">Delete</button><button type="button" class="cancel" id="fC">Cancel</button><button type="submit" class="save">Save</button></div>
-</form>
-</dialog>
 <script>
 {
 const $=id=>document.getElementById(id);
 const DN=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parse=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
 const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return ymd(d)};
+const mondayOf=s=>{const d=parse(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
+const short=d=>{const x=parse(d);return DN[x.getDay()].slice(0,3)+' '+x.getDate()};
 let today=ymd(new Date());
 const KEY='todo-state-v1';
 let st={start:null,tasks:{},seen:[]};
 try{const c=JSON.parse(localStorage.getItem(KEY)||'null');if(c&&c.tasks)st=c}catch(e){}
-const mondayOf=s=>{const d=parse(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
-if(!st.start)st.start=mondayOf(today);
-let sel=null,showDone=false,fading=new Set(),editId=null;
-const week=()=>[0,1,2,3,4,5,6].map(i=>addDays(st.start,i));
-const carryDay=()=>{const w=week();return today<w[0]?w[0]:today>w[6]?w[6]:today};
+let view=mondayOf(today),sel=today,showDone=false,fading=new Set(),editing=null,focusNote=false;
+const week=()=>[0,1,2,3,4,5,6].map(i=>addDays(view,i));
 const persist=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const all=()=>Object.values(st.tasks);
+const newId=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function itemsFor(d){
-  const cd=carryDay();
-  const own=all().filter(t=>t.date===d&&!(t.date<cd&&!t.done&&d!==cd));
-  const carried=d===cd?all().filter(t=>t.date<d&&!t.done):[];
+  const own=all().filter(t=>t.date===d&&!(t.date<today&&!t.done&&d!==today));
+  const carried=d===today?all().filter(t=>t.date<d&&!t.done):[];
   return carried.concat(own).sort((a,b)=>(a.order||0)-(b.order||0));
 }
+function wkLabel(){const cur=mondayOf(today);
+  if(view===cur)return 'This week';if(view===addDays(cur,-7))return 'Last week';if(view===addDays(cur,7))return 'Next week';
+  const a=parse(view),b=parse(addDays(view,6));
+  return a.getDate()+(a.getMonth()!==b.getMonth()?' '+MN[a.getMonth()]:'')+' – '+b.getDate()+' '+MN[b.getMonth()]+(b.getFullYear()!==parse(today).getFullYear()?' '+b.getFullYear():'')}
+function editRow(t,date){
+  const days=[0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(i=>addDays(mondayOf(date),i));
+  if(!days.includes(date))days.unshift(date);
+  return `<li class="t editing" data-id="${esc(t?t.id:'')}"><button class="tick" type="button" tabindex="-1" aria-hidden="true"></button><div class="body">`+
+  `<input class="eT" enterkeyhint="${t?'done':'next'}" autocomplete="off" autocapitalize="characters" placeholder="New task" value="${esc(t?t.title:'')}">`+
+  `<textarea class="eN" rows="1" placeholder="Add note">${esc(t?t.note||'':'')}</textarea>`+
+  `<div class="eRow"><select class="eD" aria-label="Day">${days.map(d=>`<option value="${d}"${d===date?' selected':''}>${short(d)}</option>`).join('')}</select>`+
+  `${t?'<button type="button" class="eDel">Delete</button>':''}<button type="button" class="eOk">Done</button></div></div></li>`}
 function render(){
-  if(!sel||!week().includes(sel))sel=week().includes(today)?today:week()[0];
+  if(!week().includes(sel))sel=week().includes(today)?today:week()[0];
+  $('wkL').textContent=wkLabel();
   $('days').innerHTML=week().map(d=>{const dt=parse(d);const open=itemsFor(d).filter(t=>!t.done).length;
     return `<button class="day${d===today?' today':''}" type="button" data-d="${d}" aria-pressed="${d===sel}"><b>${DN[dt.getDay()].slice(0,3).toUpperCase()}</b><span>${dt.getDate()}</span><i>${open||''}</i></button>`}).join('');
   const dt=parse(sel);$('h').textContent=DN[dt.getDay()];
   const items=itemsFor(sel),open=items.filter(t=>!t.done||fading.has(t.id)),done=items.filter(t=>t.done&&!fading.has(t.id));
-  $('sum').textContent=dt.toLocaleDateString('en-AU',{day:'numeric',month:'long'})+' · '+(open.length?open.length+' to do':'All done');
-  const row=t=>{const late=t.date<sel;const meta=late?`<span class="late">From ${esc(DN[parse(t.date).getDay()].slice(0,3))}</span>`:'';
+  $('sum').textContent=dt.toLocaleDateString('en-AU',{day:'numeric',month:'long'})+' · '+(open.length?open.length+' to do':items.length?'All done':'Nothing yet');
+  const row=t=>{if(editing&&editing.id===t.id)return editRow(t,t.date);
+    const late=t.date<sel;const meta=late?`<span class="late">From ${esc(short(t.date))}</span>`:'';
     return `<li class="t${t.done?' done':''}${fading.has(t.id)?' fading':''}" data-id="${esc(t.id)}"><button class="tick" type="button" aria-label="${t.done?'Untick':'Tick'} ${esc(t.title)}"></button><div class="body"><div class="title">${esc(t.title)}</div>${t.note?`<div class="note">${esc(t.note)}</div>`:''}${meta?`<div class="meta">${meta}</div>`:''}</div>${t.done?'':'<button class="drag" type="button" aria-label="Drag to reorder"></button>'}</li>`};
-  $('list').innerHTML=items.length?open.map(row).join('')+(showDone?done.map(row).join(''):''):'<li class="empty">Nothing on today</li>';
+  const neu=editing&&!editing.id?editRow(null,editing.date):'';
+  $('list').innerHTML=(items.length||neu)?open.map(row).join('')+neu+(showDone?done.map(row).join(''):''):'<li class="empty">Nothing on yet</li>';
   $('comp').innerHTML=done.length?`<span>${done.length} Completed</span><button type="button" id="tog">${showDone?'Hide':'Show'}</button>`:'';
+  const er=$('list').querySelector('.editing');
+  if(er){const n=er.querySelector('.eN');grow(n);const f=focusNote?n:er.querySelector('.eT');focusNote=false;f.focus();if(f===n)n.setSelectionRange(n.value.length,n.value.length)}
 }
+const grow=n=>{n.style.height='auto';n.style.height=n.scrollHeight+'px'};
 const save=t=>{st.tasks[t.id]=t;persist();render()};
-$('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){sel=b.dataset.d;render()}});
-$('comp').addEventListener('click',e=>{if(e.target.id==='tog'){showDone=!showDone;render()}});
-$('list').addEventListener('click',e=>{if(e.target.closest('.drag'))return;const li=e.target.closest('.t');if(!li)return;const t=st.tasks[li.dataset.id];if(!t)return;
-  if(e.target.closest('.tick')){const nt={...t,done:!t.done,doneAt:!t.done?new Date().toISOString():null};
-    if(nt.done){fading.add(t.id);setTimeout(()=>{fading.delete(t.id);render()},1400)}save(nt)}else openDlg(t)});
-function openDlg(t){editId=t?t.id:null;$('dlgH').textContent=t?'Edit task':'New task';
-  $('fD').innerHTML=week().map(d=>`<option value="${d}">${DN[parse(d).getDay()]} ${parse(d).getDate()}</option>`).join('');
-  $('fT').value=t?t.title:'';$('fN').value=t?t.note||'':'';$('fD').value=t&&week().includes(t.date)?t.date:sel;
-  $('fDel').hidden=!t;$('dlg').showModal();$('fT').focus()}
-$('addBtn').addEventListener('click',()=>openDlg(null));
-$('fC').addEventListener('click',()=>$('dlg').close());
-$('fDel').addEventListener('click',()=>{if(editId){delete st.tasks[editId];persist();render()}$('dlg').close()});
-$('f').addEventListener('submit',e=>{e.preventDefault();const title=$('fT').value.trim().toUpperCase();if(!title)return;
-  const date=$('fD').value,old=editId?st.tasks[editId]:null;
+// Save whatever is being edited. Returns the saved task's date (or null).
+function commit(){
+  if(!editing)return null;const er=$('list').querySelector('.editing');const ed=editing;editing=null;if(!er)return null;
+  const title=er.querySelector('.eT').value.trim().toUpperCase(),note=er.querySelector('.eN').value.trim(),date=er.querySelector('.eD').value;
+  const old=ed.id?st.tasks[ed.id]:null;
+  if(!old&&!title)return null;
   const last=Math.max(0,...all().filter(x=>x.date===date).map(x=>x.order||0));
-  const t={...(old||{id:'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),done:false}),title,note:$('fN').value.trim(),date,edited:true};
-  if(!old||old.date!==date)t.order=last+1;save(t);$('dlg').close()});
+  const t=old?{...old,title:title||old.title,note,date,edited:true}:{id:newId(),done:false,title,note,date,order:last+1,src:''};
+  if(old&&old.date!==date)t.order=last+1;
+  st.tasks[t.id]=t;persist();return date}
+function startEdit(id,note){commit();editing={id};focusNote=!!note;render()}
+function startNew(date){const d=commit();editing={id:null,date:date||sel};render()}
+$('wkP').addEventListener('click',()=>{commit();view=addDays(view,-7);sel=addDays(sel,-7);render()});
+$('wkN').addEventListener('click',()=>{commit();view=addDays(view,7);sel=addDays(sel,7);render()});
+$('wkL').addEventListener('click',()=>{commit();view=mondayOf(today);sel=today;render()});
+$('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){commit();sel=b.dataset.d;render()}});
+$('comp').addEventListener('click',e=>{if(e.target.id==='tog'){commit();showDone=!showDone;render()}});
+$('list').addEventListener('click',e=>{if(e.target.closest('.drag'))return;const li=e.target.closest('.t');if(!li)return;
+  if(li.classList.contains('editing')){
+    if(e.target.closest('.eOk')){commit();render()}
+    else if(e.target.closest('.eDel')){const id=editing&&editing.id;editing=null;if(id)delete st.tasks[id];persist();render()}
+    return}
+  const t=st.tasks[li.dataset.id];if(!t)return;
+  if(e.target.closest('.tick')){commit();const nt={...st.tasks[t.id],done:!t.done,doneAt:!t.done?new Date().toISOString():null};
+    if(nt.done){fading.add(t.id);setTimeout(()=>{fading.delete(t.id);render()},1400)}save(nt)}
+  else startEdit(t.id,e.target.closest('.note'))});
+// Keep focus in the row when tapping its buttons/select, so the edit isn't saved early.
+$('list').addEventListener('pointerdown',e=>{if(e.target.closest('.eOk,.eDel'))e.preventDefault()},true);
+$('list').addEventListener('input',e=>{if(e.target.classList.contains('eN'))grow(e.target)});
+$('list').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('eT')){e.preventDefault();
+  const isNew=editing&&!editing.id;const d=commit();if(isNew&&d){editing={id:null,date:d}}render()}
+  else if(e.key==='Escape'&&editing){editing=null;render()}});
+$('list').addEventListener('focusout',()=>{const ed=editing;setTimeout(()=>{
+  if(!editing||editing!==ed)return;const er=$('list').querySelector('.editing');
+  if(er&&er.contains(document.activeElement))return;commit();render()},120)});
+$('addBtn').addEventListener('click',()=>startNew(sel));
 let drag=null;
-$('list').addEventListener('pointerdown',e=>{const h=e.target.closest('.drag');if(!h)return;e.preventDefault();const li=h.closest('.t');drag={li};li.classList.add('dragging');h.setPointerCapture(e.pointerId)});
+$('list').addEventListener('pointerdown',e=>{const h=e.target.closest('.drag');if(!h)return;e.preventDefault();if(editing){commit();render();return}const li=h.closest('.t');drag={li};li.classList.add('dragging');try{h.setPointerCapture(e.pointerId)}catch(_){}});
 $('list').addEventListener('pointermove',e=>{if(!drag)return;for(const o of $('list').querySelectorAll('.t:not(.done)')){if(o===drag.li)continue;const r=o.getBoundingClientRect();
   if(e.clientY>r.top&&e.clientY<r.bottom){if(e.clientY<r.top+r.height/2)o.before(drag.li);else o.after(drag.li);break}}});
 const endDrag=()=>{if(!drag)return;const li=drag.li;li.classList.remove('dragging');drag=null;
@@ -173,23 +216,14 @@ const endDrag=()=>{if(!drag)return;const li=drag.li;li.classList.remove('draggin
 $('list').addEventListener('pointerup',endDrag);$('list').addEventListener('pointercancel',endDrag);
 async function pull(){
   try{const r=await fetch('week.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const w=await r.json();
-    const seen=new Set(st.seen),ids=new Set();
-    for(const t of (w.tasks||[])){const id=String(t.id);ids.add(id);const o=st.tasks[id];
-      if(!seen.has(id)){seen.add(id);st.tasks[id]={id,title:String(t.title||''),note:String(t.note||''),date:String(t.date||''),order:Number(t.order)||0,src:t.src==='cal'?'cal':'',done:false};continue}
-      if(!o||o.edited)continue;
-      o.title=String(t.title||'');o.note=String(t.note||'');o.src=t.src==='cal'?'cal':(o.src||'');
-      if(!o.moved){o.order=Number(t.order)||0;if(o.src==='cal')o.date=String(t.date||o.date)}}
-    for(const id of (w.retire||[])){const o=st.tasks[id];seen.add(String(id));if(o&&!o.done&&!o.edited)delete st.tasks[id]}
-    if(w.start){const end=addDays(w.start,6);for(const o of all())if(o.src==='cal'&&o.date>=w.start&&o.date<=end&&!ids.has(o.id)&&!o.done&&!o.edited)delete st.tasks[o.id]}
-    if((st.v||0)<4&&w.start){const end=addDays(w.start,6),keep={};
-      for(const o of all()){if(o.date<w.start||o.date>end||o.id.startsWith('u'))keep[o.id]=o}
-      for(const t of (w.tasks||[])){const id=String(t.id),o=st.tasks[id];
-        keep[id]={id,title:String(t.title||''),note:String(t.note||''),date:String(t.date||''),order:Number(t.order)||0,src:t.src==='cal'?'cal':'',done:!!(o&&o.done),doneAt:o&&o.doneAt||null};seen.add(id)}
-      st.tasks=keep;st.v=4}
-    st.seen=[...seen];if(w.start&&w.start>=st.start)st.start=w.start;persist();render();$('st').textContent='';
-  }catch(e){$('st').textContent=Object.keys(st.tasks).length?'':'Connect to the internet to load your week'}
+    const seen=new Set(st.seen||[]);
+    for(const t of (w.tasks||[])){const id=String(t.id);if(seen.has(id)||st.tasks[id])continue;seen.add(id);
+      st.tasks[id]={id,title:String(t.title||''),note:String(t.note||''),date:String(t.date||''),order:Number(t.order)||0,src:'',done:false}}
+    for(const id of (w.retire||[])){const o=st.tasks[id];seen.add(String(id));if(o&&!o.done&&!o.edited&&!o.moved)delete st.tasks[id]}
+    st.seen=[...seen];st.v=5;persist();if(!editing)render();$('st').textContent='';
+  }catch(e){$('st').textContent=''}
 }
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){today=ymd(new Date());render();pull()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){const t=ymd(new Date());if(t!==today){const was=mondayOf(today)===view;today=t;if(was&&!editing){view=mondayOf(today);sel=today}}if(!editing)render();pull()}});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();pull();
