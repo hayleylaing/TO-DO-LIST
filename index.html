@@ -109,7 +109,7 @@ textarea{min-height:64px;resize:vertical}
 <ul class="tasks" id="list"></ul>
 <div class="comp" id="comp"></div>
 <p class="status" id="st"></p>
-<p class="ver">v5</p>
+<p class="ver">v5.1</p>
 </main>
 <div class="add"><div><button id="addBtn" type="button">New task</button></div></div>
 <script>
@@ -181,8 +181,8 @@ function commit(){
   st.tasks[t.id]=t;persist();return date}
 function startEdit(id,note){commit();editing={id};focusNote=!!note;render()}
 function startNew(date){const d=commit();editing={id:null,date:date||sel};render()}
-$('wkP').addEventListener('click',()=>{commit();view=addDays(view,-7);sel=addDays(sel,-7);render()});
-$('wkN').addEventListener('click',()=>{commit();view=addDays(view,7);sel=addDays(sel,7);render()});
+$('wkP').addEventListener('click',()=>{commit();view=addDays(view,-7);sel=view;render()});
+$('wkN').addEventListener('click',()=>{commit();view=addDays(view,7);sel=view;render()});
 $('wkL').addEventListener('click',()=>{commit();view=mondayOf(today);sel=today;render()});
 $('days').addEventListener('click',e=>{const b=e.target.closest('.day');if(b){commit();sel=b.dataset.d;render()}});
 $('comp').addEventListener('click',e=>{if(e.target.id==='tog'){commit();showDone=!showDone;render()}});
